@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <form id="contactForm">
+    <input type="text" name="name" placeholder="ชื่อ" required>
+    <input type="email" name="email" placeholder="อีเมล" required>
+    <textarea name="message" placeholder="ข้อความ" required></textarea>
+    <button type="submit">ส่ง</button>
+    </form>
+
+    <script>
+    document.getElementById("contactForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+    const formData = new FormData(this);
+
+    fetch("submit.php", {
+        method: "POST",
+        body: formData
+    })
+    .then(res => res.text())
+    .then(data => alert(data))
+    .catch(err => console.error("Error:", err));
+    });
+</script>
+
+</body>
+</html>

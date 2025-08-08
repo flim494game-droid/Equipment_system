@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Employee Form</title>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+  <h2>เพิ่มพนักงานใหม่</h2>
+  <form id="employeeForm">
+    ชื่อพนักงาน: <input type="text" name="name" required><br><br>
+    แผนก:
+    <select name="department_id" required id="departmentSelect">
+      <option value="">-- เลือกแผนก --</option>
+    </select><br><br>
+    <button type="submit">บันทึก</button>
+  </form>
+
+  <script>
+    $(document).ready(function() {
+      // โหลดรายชื่อแผนก
+      $.getJSON('get_departments.php', function(data) {
+        $.each(data, function(i, dept) {
+          $('#departmentSelect').append(`<option value="${dept.id}">${dept.name}</option>`);
+        });
+      });
+
+      // ส่งฟอร์ม
+      $('#employeeForm').submit(function(e) {
+        e.preventDefault();
+        $.ajax({
+          type: 'POST',
+          url: 'save_employee.php',
+          data: $(this).serialize(),
+          success: function(response) {
+            if (response === "success") {
+              alert("บันทึกสำเร็จ!");
+              $('#employeeForm')[0].reset();
+            } else {
+              alert("เกิดข้อผิดพลาด");
+            }
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>

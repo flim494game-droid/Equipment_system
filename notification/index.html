@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <title>แจ้งเตือนประจำวัน</title>
+</head>
+<body>
+    <h1>รายการแจ้งเตือนประจำวัน</h1>
+    <div id="notifications"></div>
+
+    <script>
+        function fetchData() {
+            fetch('fetch_notifications.php')
+                .then(response => response.json())
+                .then(data => {
+                    let html = '<ul>';
+                    data.forEach(item => {
+                        html += `<li>${item.notify_time} - ${item.message} ${item.sent == 1 ? '✅' : '❌'}</li>`;
+                    });
+                    html += '</ul>';
+                    document.getElementById('notifications').innerHTML = html;
+                });
+        }
+
+        fetchData();
+        setInterval(fetchData, 30000); // อัปเดตทุก 30 วินาที
+    </script>
+</body>
+</html>

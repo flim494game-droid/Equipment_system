@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ระบบจัดการครุภัณฑ์คอมพิวเตอร์ - รายการครุภัณฑ์</title>
+    <style>
+        /* Basic CSS for layout and styling */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background-color: #f4f4f4;
+        }
+        .navbar {
+            background-color: #333;
+            color: white;
+            padding: 10px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .navbar a {
+            color: white;
+            padding: 8px 15px;
+            text-decoration: none;
+            border-radius: 4px;
+        }
+        .navbar a:hover {
+            background-color: #575757;
+        }
+        .container {
+            padding: 20px;
+            max-width: 1200px;
+            margin: 20px auto;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap; /* Allow wrapping on smaller screens */
+        }
+        .controls .search-filter-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 10px; /* Space for wrapping */
+        }
+        .controls input[type="text"], .controls select {
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        .controls .add-button {
+            background-color: #28a745;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            text-decoration: none;
+        }
+        .controls .add-button:hover {
+            background-color: #218838;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: left;
+        }
+        th {
+            background-color: #f2f2f2;
+            color: #333;
+        }
+        .action-buttons a {
+            background-color: #007bff;
+            color: white;
+            padding: 6px 10px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 0.9em;
+            margin-right: 5px;
+        }
+        .action-buttons a.edit { background-color: #ffc107; color: #333; }
+        .action-buttons a.delete { background-color: #dc3545; }
+        .action-buttons a:hover { opacity: 0.9; }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .controls {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .controls .search-filter-group {
+                width: 100%;
+                flex-direction: column;
+            }
+            .controls input[type="text"], .controls select {
+                width: calc(100% - 16px); /* Account for padding */
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <div>ระบบจัดการครุภัณฑ์คอมพิวเตอร์</div>
+        <div>
+            <a href="#">รายการครุภัณฑ์</a>
+            <a href="#">เพิ่มครุภัณฑ์</a>
+            <a href="#">รายงาน</a>
+            <a href="#">ตั้งค่า</a>
+            <a href="#">ออกจากระบบ</a>
+        </div>
+    </div>
+
+    <div class="container">
+        <h1>รายการครุภัณฑ์ทั้งหมด</h1>
+
+        <div class="controls">
+            <div class="search-filter-group">
+                <input type="text" placeholder="ค้นหาครุภัณฑ์...">
+                <select>
+                    <option value="">-- กรองตามประเภท --</option>
+                    <option value="laptop">แล็ปท็อป</option>
+                    <option value="desktop">คอมพิวเตอร์ตั้งโต๊ะ</option>
+                    <option value="monitor">จอภาพ</option>
+                    <option value="printer">เครื่องพิมพ์</option>
+                </select>
+                <select>
+                    <option value="">-- กรองตามสถานะ --</option>
+                    <option value="active">ใช้งานปกติ</option>
+                    <option value="repair">กำลังซ่อม</option>
+                    <option value="disposed">จำหน่ายแล้ว</option>
+                </select>
+            </div>
+            <a href="#" class="add-button">เพิ่มครุภัณฑ์ใหม่</a>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>เลขครุภัณฑ์</th>
+                    <th>ชื่อครุภัณฑ์</th>
+                    <th>ประเภท</th>
+                    <th>ยี่ห้อ</th>
+                    <th>ซีเรียล</th>
+                    <th>สถานะ</th>
+                    <th>ผู้รับผิดชอบ</th>
+                    <th>สถานที่ตั้ง</th>
+                    <th>การดำเนินการ</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>IT-001</td>
+                    <td>แล็ปท็อป Dell Latitude E5470</td>
+                    <td>แล็ปท็อป</td>
+                    <td>Dell</td>
+                    <td>SN000123</td>
+                    <td>ใช้งานปกติ</td>
+                    <td>สมชาย ใจดี</td>
+                    <td>แผนกบัญชี</td>
+                    <td class="action-buttons">
+                        <a href="#" class="view">ดู</a>
+                        <a href="#" class="edit">แก้ไข</a>
+                        <a href="#" class="delete">ลบ</a>
+                    </td>
+                </tr>
+                <tr>
+                    <td>IT-002</td>
+                    <td>จอภาพ HP E24 G4</td>
+                    <td>จอภาพ</td>
+                    <td>HP</td>
+                    <td>SN000456</td>
+                    <td>ใช้งานปกติ</td>
+                    <td>สมหญิง ร่าเริง</td>
+                    <td>แผนกบุคคล</td>
+                    <td class="action-buttons">
+                        <a href="#" class="view">ดู</a>
+                        <a href="#" class="edit">แก้ไข</a>
+                        <a href="#" class="delete">ลบ</a>
+                    </td>
+                </tr>
+                <tr>
+                    <td>IT-003</td>
+                    <td>เครื่องพิมพ์ Epson L3110</td>
+                    <td>เครื่องพิมพ์</td>
+                    <td>Epson</td>
+                    <td>SN000789</td>
+                    <td>กำลังซ่อม</td>
+                    <td>-</td>
+                    <td>ห้องซ่อม</td>
+                    <td class="action-buttons">
+                        <a href="#" class="view">ดู</a>
+                        <a href="#" class="edit">แก้ไข</a>
+                        <a href="#" class="delete">ลบ</a>
+                    </td>
+                </tr>
+                </tbody>
+        </table>
+        <div style="text-align: center; margin-top: 20px;">
+            <a href="#">&laquo; ก่อนหน้า</a>
+            <a href="#" style="font-weight: bold;">1</a>
+            <a href="#">2</a>
+            <a href="#">3</a>
+            <a href="#">ถัดไป &raquo;</a>
+        </div>
+    </div>
+</body>
+</html>

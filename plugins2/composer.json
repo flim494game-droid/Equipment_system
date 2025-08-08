@@ -1,0 +1,13 @@
+{
+    "name": "ntc/plugins2",
+    "autoload": {
+        "psr-4": {
+            "Ntc\\Plugins2\\": "src/"
+        }
+    },
+    "require": {
+        "phpoffice/phpspreadsheet": "^4.3",
+        "dompdf/dompdf": "^3.1",
+        "mpdf/mpdf": "^8.2"
+    }
+}

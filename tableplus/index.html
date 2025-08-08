@@ -1,0 +1,50 @@
+<!-- report.html -->
+<!DOCTYPE html>
+<html>
+<head>
+    <title>รายงานพนักงาน</title>
+    <meta charset="utf-8">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+    <h2>รายงานพนักงาน</h2>
+    <button onclick="exportExcel()">ส่งออก Excel</button>
+    <button onclick="exportPDF()">ส่งออก PDF</button>
+
+    <table border="1" id="reportTable">
+        <thead>
+            <tr> 
+                <th>ชื่อ</th>
+                <th>Email</th>
+                <th>ตำแหน่ง</th>
+                <th>เงินเดือน</th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+
+    <script>
+        $(document).ready(function() {
+            fetchData();
+        });
+
+        function fetchData() {
+            $.ajax({
+                url: 'fetch_data.php',
+                method: 'GET',
+                success: function(data) {
+                    $('#reportTable tbody').html(data);
+                }
+            });
+        }
+
+        function exportExcel() {
+            window.location.href = "export_excel.php";
+        }
+
+        function exportPDF() {
+            window.location.href = "export_pdf.php";
+        }
+    </script>
+</body>
+</html>
